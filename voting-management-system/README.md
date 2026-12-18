@@ -47,26 +47,29 @@ This is an educational prototype, not a secure election system. Data is stored i
 
 ## Output Screenshots
 
-The following screenshots demonstrate the successful execution of all menu options and validation features of the Blockchain Voting Management System.
+The following screenshots demonstrate the successful execution of the Blockchain Voting Management System.
 
 ### 1. Main Menu
 
 The application displays six menu options for managing candidates, voters, voting, and blockchain operations.
 
-![Main Menu](Screenshots/Screenshot%202026-12-18%20122348.webp)
+![Main Menu](Assignment%201%20Screenshot/Screenshot%202026-12-18%20122348.webp)
 
 ---
+
 ### 2. Add Candidate
 
 Candidate DEEP with Candidate ID C001 is registered successfully.
 
-![Add Candidate](Screenshots/Screenshot%202026-12-18%20122429.webp)
+![Add Candidate](Assignment%201%20Screenshot/Screenshot%202026-12-18%20122429.webp)
+
 ---
+
 ### 3. Add Voter
 
 Voter MEET with Voter ID V001 is registered successfully.
 
-![Add Voter](Screenshots/Screenshot%202026-12-18%20122516.webp)
+![Add Voter](Assignment%201%20Screenshot/Screenshot%202026-12-18%20122516.webp)
 
 ---
 
@@ -74,31 +77,35 @@ Voter MEET with Voter ID V001 is registered successfully.
 
 Voter V001 successfully casts a vote for Candidate C001. A new block containing the vote transaction is added to the blockchain.
 
-![Cast Vote](Screenshots/Screenshot%202026-12-18%20122637.webp)
+![Cast Vote](Assignment%201%20Screenshot/Screenshot%202026-12-18%20122637.webp)
 
 ---
 
 ### 5. Double Voting Prevention
 
-The system prevents the same voter from voting again and displays the error message "Voter has already voted!"
+The system prevents the same voter from voting again.
 
-![Double Voting Prevention](Screenshots/Screenshot%202026-12-18%20122707.webp)
+**Result:** Error: Voter has already voted!
+
+![Double Voting Prevention](Assignment%201%20Screenshot/Screenshot%202026-12-18%20122707.webp)
 
 ---
 
 ### 6. Print Blockchain
 
-The system displays the Genesis Block and the vote transaction block, including timestamps, transaction details, previous hashes, and current SHA-256 hashes.
+The system displays the Genesis Block and vote transaction block, including timestamps, transaction details, previous hashes, and current SHA-256 hashes.
 
-![Print Blockchain](Screenshots/Screenshot%202026-12-18%20122759.webp)
+![Print Blockchain](Assignment%201%20Screenshot/Screenshot%202026-12-18%20122759.webp)
 
 ---
 
 ### 7. Validate Blockchain
 
-The blockchain validation feature checks the integrity of the blocks and their linked hashes. The system successfully displays "Blockchain is valid!"
+The system checks the integrity of the blockchain and verifies the linked hashes.
 
-![Validate Blockchain](Screenshots/Screenshot%202026-12-18%20122837.webp)
+**Result:** Blockchain is valid!
+
+![Validate Blockchain](Assignment%201%20Screenshot/Screenshot%202026-12-18%20122837.webp)
 
 ---
 
@@ -106,13 +113,25 @@ The blockchain validation feature checks the integrity of the blocks and their l
 
 The application exits successfully by displaying the "Goodbye!" message.
 
-![Exit Program](Screenshots/Screenshot%202026-12-18%20122854.webp)
+![Exit Program](Assignment%201%20Screenshot/Screenshot%202026-12-18%20122854.webp)
 
 ---
+
+## Execution Results
+
+| Feature | Status |
+|---|---|
+| Menu-Driven Application | Passed |
+| Candidate Registration | Passed |
+| Voter Registration | Passed |
+| Vote Casting | Passed |
+| Double Voting Prevention | Passed |
+| Blockchain Printing | Passed |
+| Blockchain Validation | Passed |
+| Exit Program | Passed |
 
 ## Conclusion
 
 The Blockchain Voting Management System successfully demonstrates candidate registration, voter registration, vote casting, double-voting prevention, blockchain storage, SHA-256 hashing, and blockchain validation through a menu-driven Python console application.
 
 All six menu options have been executed successfully, and the output screenshots demonstrate the working functionality of the system.
-
