@@ -1,42 +1,50 @@
 # Voting Management System on a Simple Blockchain
 
-## Project Overview
-
 A menu-driven Python console application for registering candidates and voters, casting votes, and storing vote transactions in a SHA-256 hash-linked blockchain.
 
-This project demonstrates fundamental blockchain concepts, including transaction storage, cryptographic hashing, block linking, data integrity validation, and double-voting prevention.
+## Project Overview
+
+The Voting Management System demonstrates the fundamental concepts of blockchain technology using Python. It allows users to register candidates and voters, cast votes, prevent double voting, display blockchain transactions, and validate blockchain integrity.
 
 ## Features
 
-- Add and manage candidates.
-- Add and manage voters.
-- Cast votes for registered candidates.
-- Prevent duplicate candidate IDs.
-- Prevent duplicate voter IDs.
-- Prevent double voting.
-- Store vote transactions in blockchain blocks.
-- Generate SHA-256 hashes.
-- Display blockchain contents.
-- Validate blockchain integrity.
-- Menu-driven console interface.
-
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Application development |
-| Hashlib | SHA-256 hash generation |
-| JSON | Transaction data serialization |
-| Dataclasses | Entity and block representation |
-| Datetime | Block timestamp generation |
-| Unittest | Automated testing |
-| GitHub | Source code management |
+- Menu-driven console application
+- Candidate registration
+- Voter registration
+- Vote casting
+- Duplicate candidate ID prevention
+- Duplicate voter ID prevention
+- Double voting prevention
+- SHA-256 hashing
+- Blockchain transaction storage
+- Blockchain integrity validation
+- Input validation and error handling
 
 ## Requirements
 
-- Python 3.8 or newer.
-- No external packages required.
-- VS Code or any Python-compatible IDE.
+- Python 3.8 or newer
+- No external packages required
+- VS Code or any Python IDE
+
+## Project Structure
+
+```text
+voting-management-system/
+│
+├── Assignment 1 Screenshot/
+│   ├── Screenshot 2026-12-18 122348.png
+│   ├── Screenshot 2026-12-18 122429.png
+│   ├── Screenshot 2026-12-18 122516.png
+│   ├── Screenshot 2026-12-18 122637.png
+│   ├── Screenshot 2026-12-18 122707.png
+│   ├── Screenshot 2026-12-18 122759.png
+│   ├── Screenshot 2026-12-18 122837.png
+│   └── Screenshot 2026-12-18 122854.png
+│
+├── main.py
+├── test_voting.py
+└── README.md
+```
 
 ## How to Run
 
@@ -46,194 +54,208 @@ Open the project folder in VS Code and execute the following command in the term
 python main.py
 ```
 
-## Menu Options
-
-| Option | Operation |
-|---|---|
-| 1 | Add Candidate |
-| 2 | Add Voter |
-| 3 | Cast Vote |
-| 4 | Print Blockchain |
-| 5 | Validate Chain |
-| 6 | Exit |
-
-The menu repeats until the user selects the Exit option.
-
-IDs are case-insensitive and cannot be duplicated. Unregistered voters, unknown candidates, empty inputs, and repeat votes are rejected.
-
-## Project Structure
+## Application Menu
 
 ```text
-voting-management-system/
-│
-├── main.py
-├── test_voting.py
-├── README.md
-│
-└── Assignment 1 Screenshot/
-    ├── Screenshot 2026-12-18 122348.webp
-    ├── Screenshot 2026-12-18 122429.webp
-    ├── Screenshot 2026-12-18 122516.webp
-    ├── Screenshot 2026-12-18 122637.webp
-    ├── Screenshot 2026-12-18 122707.webp
-    ├── Screenshot 2026-12-18 122759.webp
-    ├── Screenshot 2026-12-18 122837.webp
-    └── Screenshot 2026-12-18 122854.webp
+=== BLOCKCHAIN VOTING SYSTEM ===
+
+1. Add Candidate
+2. Add Voter
+3. Cast Vote
+4. Print Blockchain
+5. Validate Chain
+6. Exit
+
+Enter your choice:
 ```
+
+The menu repeats until the Exit option is selected. IDs are case-insensitive and cannot be duplicated. Unregistered voters, unknown candidates, empty inputs, and repeat votes are rejected.
+
+## Example Execution
+
+1. Register candidate DEEP with Candidate ID `C001`.
+2. Register voter MEET with Voter ID `V001`.
+3. Cast a vote using Voter ID `V001` and Candidate ID `C001`.
+4. Attempt to vote again using the same Voter ID.
+5. Print the blockchain to display stored transactions and hashes.
+6. Validate the blockchain integrity.
+7. Exit the application.
 
 ## System Architecture
 
 - **Candidate:** Stores candidate ID and candidate name.
 - **Voter:** Stores voter ID, voter name, and voting status.
-- **Block:** Stores transaction details, timestamp, block index, previous hash, and SHA-256 hash.
-- **Blockchain:** Creates the genesis block, adds new blocks, displays blockchain contents, and validates blockchain integrity.
-- **VotingSystem:** Manages candidate registration, voter registration, voting rules, and the menu loop.
+- **Block:** Stores transaction details, timestamp, index, previous hash, and current SHA-256 hash.
+- **Blockchain:** Manages the genesis block, new blocks, transaction display, and integrity validation.
+- **VotingSystem:** Manages registration, voting rules, input validation, and the menu loop.
 
-## Example Execution
+## Technologies Used
 
-| Entity | ID | Name |
-|---|---|---|
-| Candidate | C001 | DEEP |
-| Voter | V001 | MEET |
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| hashlib | SHA-256 hash generation |
+| datetime | Block timestamp generation |
+| json | Transaction data serialization |
+| dataclasses | Entity and block management |
+| unittest | Automated testing |
+| GitHub | Source code management |
+| VS Code | Development environment |
 
-The voter V001 casts a vote for candidate C001. The system creates a new blockchain block containing the vote transaction.
-
-A second voting attempt by the same voter is rejected.
+---
 
 ## Output Screenshots
 
-The following screenshots demonstrate the actual execution of all six menu options and the double-voting prevention feature.
+The following screenshots demonstrate the actual execution and functionality of the Blockchain Voting Management System.
 
 ### 1. Main Menu
 
-The application starts successfully and displays all six menu options for candidate registration, voter registration, voting, and blockchain operations.
+The application displays six menu options for managing candidates, voters, voting, and blockchain operations.
 
-![Main Menu](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122348.webp)
+![Main Menu](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122348.png)
 
-[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122348.webp)
+[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122348.png)
 
 ---
 
 ### 2. Add Candidate
 
-The administrator registers a new candidate using menu option 1.
+Candidate DEEP with Candidate ID C001 is registered successfully.
 
-| Field | Value |
-|---|---|
-| Candidate ID | C001 |
-| Candidate Name | DEEP |
+**Input:**
+
+- Candidate ID: C001
+- Candidate Name: DEEP
 
 **Output:** Candidate added successfully!
 
-![Add Candidate](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122429.webp)
+![Add Candidate](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122429.png)
 
-[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122429.webp)
+[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122429.png)
 
 ---
 
 ### 3. Add Voter
 
-The administrator registers a new voter using menu option 2.
+Voter MEET with Voter ID V001 is registered successfully.
 
-| Field | Value |
-|---|---|
-| Voter ID | V001 |
-| Voter Name | MEET |
+**Input:**
+
+- Voter ID: V001
+- Voter Name: MEET
 
 **Output:** Voter added successfully!
 
-![Add Voter](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122516.webp)
+![Add Voter](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122516.png)
 
-[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122516.webp)
+[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122516.png)
 
 ---
 
 ### 4. Cast Vote
 
-The registered voter casts a vote using menu option 3.
+Voter V001 successfully casts a vote for Candidate C001. A new block containing the vote transaction is added to the blockchain.
 
-| Field | Value |
-|---|---|
-| Voter ID | V001 |
-| Candidate ID | C001 |
-| Candidate Name | DEEP |
+**Input:**
 
-The vote transaction is successfully stored in a new blockchain block.
+- Voter ID: V001
+- Candidate ID: C001
 
 **Output:** Vote cast successfully! New block added.
 
-![Cast Vote](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122637.webp)
+![Cast Vote](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122637.png)
 
-[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122637.webp)
+[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122637.png)
 
 ---
 
 ### 5. Double Voting Prevention
 
-The same voter attempts to vote again using voter ID V001.
+The system prevents the same voter from casting a second vote.
 
-The system detects that the voter has already voted and rejects the duplicate voting attempt.
+**Input:**
+
+- Voter ID: V001
+- Candidate ID: C001
 
 **Output:** Error: Voter has already voted!
 
-![Double Voting Prevention](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122707.webp)
+This demonstrates that the system successfully prevents double voting.
 
-[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122707.webp)
+![Double Voting Prevention](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122707.png)
+
+[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122707.png)
 
 ---
 
 ### 6. Print Blockchain
 
-Menu option 4 displays the complete blockchain contents.
+The system displays the Genesis Block and vote transaction block.
 
-The output includes:
+The blockchain output includes:
 
-- Genesis Block (Block 0).
-- Vote Transaction Block (Block 1).
-- Block timestamps.
-- Transaction details.
-- Previous block hashes.
-- Current SHA-256 hashes.
+- Block index
+- Timestamp
+- Transaction details
+- Previous block hash
+- Current SHA-256 hash
 
-The previous hash of Block 1 matches the hash of Block 0, demonstrating the hash-linked blockchain structure.
+![Print Blockchain](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122759.png)
 
-![Print Blockchain](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122759.webp)
-
-[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122759.webp)
+[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122759.png)
 
 ---
 
 ### 7. Validate Blockchain
 
-Menu option 5 validates the integrity of the blockchain by checking block hashes and previous-hash links.
-
-The system confirms that the blockchain is valid.
+The system checks the integrity of the blockchain by validating block hashes and previous-hash links.
 
 **Output:** Blockchain is valid!
 
-![Validate Blockchain](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122837.webp)
+![Validate Blockchain](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122837.png)
 
-[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122837.webp)
+[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122837.png)
 
 ---
 
 ### 8. Exit Program
 
-Menu option 6 terminates the application successfully.
+The application exits successfully when the user selects option 6.
 
 **Output:** Goodbye!
 
-![Exit Program](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122854.webp)
+![Exit Program](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122854.png)
 
-[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122854.webp)
+[View Full Screenshot](./Assignment%201%20Screenshot/Screenshot%202026-12-18%20122854.png)
 
 ---
 
+## Testing
+
+Run the automated tests using the following command:
+
+```bash
+python -m unittest -v
+```
+
+The tests cover:
+
+- Duplicate candidate IDs
+- Duplicate voter IDs
+- Successful vote casting
+- Double voting prevention
+- Unknown candidate and voter IDs
+- Empty input validation
+- Genesis block integrity
+- Blockchain tampering detection
+- Broken previous-hash links
+- Menu loop functionality
+
 ## Execution Results
 
-| Sr. No. | Feature | Result |
+| No. | Feature | Status |
 |---|---|---|
-| 1 | Main Menu | Passed |
+| 1 | Menu-Driven Application | Passed |
 | 2 | Candidate Registration | Passed |
 | 3 | Voter Registration | Passed |
 | 4 | Vote Casting | Passed |
@@ -242,57 +264,33 @@ Menu option 6 terminates the application successfully.
 | 7 | Blockchain Validation | Passed |
 | 8 | Exit Program | Passed |
 
-All six menu options and the double-voting prevention feature have been demonstrated successfully through actual program execution.
-
-## Automated Testing
-
-Run the automated unit tests using the following command:
-
-```bash
-python -m unittest -v
-```
-
-The test cases cover:
-
-- Duplicate candidate IDs.
-- Duplicate voter IDs.
-- Successful vote casting.
-- Double-voting prevention.
-- Unknown candidate IDs.
-- Unknown voter IDs.
-- Empty input validation.
-- Genesis block integrity.
-- Blockchain tampering detection.
-- Broken hash links.
-- Menu loop functionality.
-
 ## Limitations
 
-This project is an educational blockchain prototype and is not intended for real-world elections.
+This project is an educational prototype designed to demonstrate blockchain fundamentals.
 
 - Data is stored in memory and resets when the application exits.
-- Administrator actions are not authenticated.
+- Admin menu actions are not authenticated.
 - Votes are not anonymous.
-- Distributed consensus is not implemented.
+- The system does not implement distributed consensus.
 - A party able to rewrite and rehash the entire chain could evade local hash validation.
 
 ## Future Enhancements
 
-- Permanent database storage.
-- Administrator and voter authentication.
+- Database integration for permanent data storage.
+- Admin and voter authentication.
 - Graphical user interface.
-- Election result dashboard.
 - Anonymous voting mechanisms.
-- Distributed blockchain network.
+- Distributed blockchain implementation.
+- Automatic election result calculation.
 
 ## Conclusion
 
-The Voting Management System on a Simple Blockchain successfully demonstrates the fundamental concepts of blockchain technology using Python.
+The Blockchain Voting Management System successfully demonstrates candidate registration, voter registration, vote casting, double voting prevention, blockchain storage, SHA-256 hashing, and blockchain validation through a menu-driven Python console application.
 
-The application supports candidate registration, voter registration, vote casting, double-voting prevention, SHA-256 hashing, blockchain storage, and blockchain integrity validation.
+All six menu options have been executed successfully, and the output screenshots demonstrate the working functionality of the system.
 
-All six menu options have been executed successfully, and the included output screenshots demonstrate the working functionality of the system.
+This project provides a practical understanding of blockchain fundamentals, hash-linked transactions, data integrity, and voting management using Python.
 
-## GitHub Repository
+---
 
-[View Voting Management System Project](https://github.com/sifra-100/BlockChain/tree/main/voting-management-system)
+**Assignment 1: Voting Management System on a Simple Blockchain**
