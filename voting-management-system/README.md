@@ -12,7 +12,6 @@ A menu-driven Python console application for registering candidates and voters, 
 ```bash
 python main.py
 ```
-
 ## Menu
 
 1. Add Candidate
@@ -25,7 +24,6 @@ python main.py
 The menu repeats until Exit is selected. IDs are case-insensitive and cannot be duplicated. Unregistered voters, unknown candidates, empty inputs and repeat votes are rejected.
 
 ## Example
-
 Register candidate `C001` (Rahul) using option 1. Register voter `V001` (Raj) using option 2. Choose option 3 and enter both IDs. Option 4 displays the genesis block and vote block, including timestamps, transactions and full hashes. Option 5 checks block hashes and previous-hash links. A second vote by V001 is rejected.
 
 ## Architecture
@@ -46,3 +44,75 @@ Tests cover duplicate IDs, successful votes, repeat voting, unknown IDs, empty i
 ## Limitations
 
 This is an educational prototype, not a secure election system. Data is stored in memory and resets when the application exits. Admin menu actions are not authenticated, votes are not anonymous, and there is no distributed consensus. A party able to rewrite and rehash the entire chain could evade local hash validation.
+
+## Output Screenshots
+
+The following screenshots demonstrate the successful execution of all menu options and validation features of the Blockchain Voting Management System.
+
+### 1. Main Menu
+
+The application displays six menu options for managing candidates, voters, voting, and blockchain operations.
+
+![Main Menu](Screenshots/Screenshot%202026-12-18%20122348.webp)
+
+---
+### 2. Add Candidate
+
+Candidate DEEP with Candidate ID C001 is registered successfully.
+
+![Add Candidate](Screenshots/Screenshot%202026-12-18%20122429.webp)
+---
+### 3. Add Voter
+
+Voter MEET with Voter ID V001 is registered successfully.
+
+![Add Voter](Screenshots/Screenshot%202026-12-18%20122516.webp)
+
+---
+
+### 4. Cast Vote
+
+Voter V001 successfully casts a vote for Candidate C001. A new block containing the vote transaction is added to the blockchain.
+
+![Cast Vote](Screenshots/Screenshot%202026-12-18%20122637.webp)
+
+---
+
+### 5. Double Voting Prevention
+
+The system prevents the same voter from voting again and displays the error message "Voter has already voted!"
+
+![Double Voting Prevention](Screenshots/Screenshot%202026-12-18%20122707.webp)
+
+---
+
+### 6. Print Blockchain
+
+The system displays the Genesis Block and the vote transaction block, including timestamps, transaction details, previous hashes, and current SHA-256 hashes.
+
+![Print Blockchain](Screenshots/Screenshot%202026-12-18%20122759.webp)
+
+---
+
+### 7. Validate Blockchain
+
+The blockchain validation feature checks the integrity of the blocks and their linked hashes. The system successfully displays "Blockchain is valid!"
+
+![Validate Blockchain](Screenshots/Screenshot%202026-12-18%20122837.webp)
+
+---
+
+### 8. Exit Program
+
+The application exits successfully by displaying the "Goodbye!" message.
+
+![Exit Program](Screenshots/Screenshot%202026-12-18%20122854.webp)
+
+---
+
+## Conclusion
+
+The Blockchain Voting Management System successfully demonstrates candidate registration, voter registration, vote casting, double-voting prevention, blockchain storage, SHA-256 hashing, and blockchain validation through a menu-driven Python console application.
+
+All six menu options have been executed successfully, and the output screenshots demonstrate the working functionality of the system.
+
